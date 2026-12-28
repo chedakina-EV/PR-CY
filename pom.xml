@@ -16,7 +16,7 @@
         <selenium-java.version>4.49.0</selenium-java.version>
         <lombok.version>1.18.48</lombok.version>
         <aspectjweaver.version>1.9.27</aspectjweaver.version>
-        <allure-jupiter.version>2.35.5</allure-jupiter.version>
+        <allure-junit5.version>2.35.5</allure-junit5.version>
         <assertj-core.version>3.27.7</assertj-core.version>
     </properties>
 
@@ -25,13 +25,6 @@
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>${junit-jupiter.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.junit.platform</groupId>
-            <artifactId>junit-platform-launcher</artifactId>
-            <version>${junit-jupiter.version}</version>
-            <scope>test</scope>
         </dependency>
 
         <dependency>
@@ -54,8 +47,9 @@
 
         <dependency>
             <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-jupiter</artifactId>
-            <version>${allure-jupiter.version}</version>
+            <artifactId>allure-junit5</artifactId>
+            <version>${allure-junit5.version}</version>
+            <scope>test</scope>
         </dependency>
 
         <dependency>
