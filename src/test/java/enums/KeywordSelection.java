@@ -1,8 +1,10 @@
 package enums;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 @Getter
+@AllArgsConstructor
 public enum KeywordSelection {
     BRAND_NAME("black box school"),
     TYPES_OF_ACTIVITIES("IT школа"),
@@ -12,10 +14,5 @@ public enum KeywordSelection {
     LANGUAGE("Т"),
     LANGUAGE_INVALID("%");
 
-
     private final String keywordSelection;
-
-    KeywordSelection(String keywordSelection) {
-        this.keywordSelection = keywordSelection;
-    }
 }

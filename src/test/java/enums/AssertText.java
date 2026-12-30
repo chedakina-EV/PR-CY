@@ -1,8 +1,10 @@
 package enums;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 @Getter
+@AllArgsConstructor
 public enum AssertText {
     PAGE_TITLE("Служба поддержки сайта PR-CY.ru"),
     FORM_TITLE("Подбор запросов"),
@@ -16,8 +18,4 @@ public enum AssertText {
     DROP_DOWN_LIST_LANGUAGE("Нет данных");
 
     private final String assertText;
-
-    AssertText(String assertText) {
-        this.assertText = assertText;
-    }
 }

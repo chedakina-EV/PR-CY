@@ -12,21 +12,21 @@ import java.time.Duration;
 import java.util.List;
 
 public class AiSerpPage extends BasePage{
-    private final By linkTelegram = By.xpath("//a[./*[contains(text(),\"Мы в Telegram\")]]");
+    private final By linkTelegram = By.xpath("//a[./*[contains(text(),'Мы в Telegram')]]");
     private final By logoTelegram = By.className("tgme_head_brand");
-    private final By linkFoundError = By.xpath("//a[./*[contains(text(),\"Нашли ошибку?\")]]");
-    private final By formName = By.xpath("//h1[contains(text(),\"Служба\")]");
+    private final By linkFoundError = By.xpath("//a[./*[contains(text(),'Нашли ошибку?')]]");
+    private final By formName = By.xpath("//h1[contains(text(),'Служба')]");
     private final By buttonKeywordResearchWithAI = By.xpath(
-            "//button[contains(text(),\"Подбор запросов с AI\")]");
+            "//button[contains(text(),'Подбор запросов с AI')]");
     private final By areaModal = By.className("lgt-modal");
     private final By areaModalTitle = By.className("lgt-modal-title");
     private final By buttonGenerateWithAI = By.xpath(
-            "//button[contains(text(),\"Сгенерировать c ИИ\")]");
-    private final By textArea = By.xpath("//div[./*[contains(text(),\"Сгенерированные запросы\")]]");
-    private final By buttonAdd = By.xpath("//button[contains(text(),\"Добавить\")]");
-    private final By inputBrandName = By.xpath("//input[@placeholder=\"Например: Яндекс\"]");
+            "//button[contains(text(),'Сгенерировать c ИИ')]");
+    private final By textArea = By.xpath("//div[./*[contains(text(),'Сгенерированные запросы')]]");
+    private final By buttonAdd = By.xpath("//button[contains(text(),'Добавить')]");
+    private final By inputBrandName = By.xpath("//input[@placeholder='Например: Яндекс']");
     private final By textAreaTypesOfActivities =
-            By.xpath("//textarea[@placeholder=\"Например: поисковая система, облачные сервисы, такси\"]");
+            By.xpath("//textarea[@placeholder='Например: поисковая система, облачные сервисы, такси']");
     private final By keywordsField = By.id("keywords");
     private final By requestsAndLimits = By.cssSelector("form.lgt-form>div.prcy-1azpx8r");
     private final By domainField = By.id("domain");
@@ -34,12 +34,12 @@ public class AiSerpPage extends BasePage{
     private final By brandsField = By.id("brandNames");
     private final By errorBrandsField = By.className("lgt-form-item-explain-error");
     private final By dropDownListGoogle = By.id("engine-1");
-    private final By dropDownElementYandex = By.xpath("//div[text()=\"Яндекс\"]");
+    private final By dropDownElementYandex = By.xpath("//div[text()='Яндекс']");
     private final By dropDownYandex = By.cssSelector("div.lgt-select-content-has-value>div.e1s2fw7j6");
     private final By dropDownList = By.className("lgt-select-dropdown-list-holder-inner");
     private final By dropDownListStartTypingARegion = By.id("region-1");
     private final By dropDownListRegion = By.className("lgt-select-dropdown-list-holder-inner");
-    private final By regionName = By.cssSelector("div[data=\"[object Object]\"]>div");
+    private final By regionName = By.cssSelector("div[data='[object Object]']>div");
     private final By dropDownListSelectLanguage = By.id("language-1");
     private final By dropDownListLanguage = By.cssSelector("div#language-1_list~div");
     private final By languageName = By.cssSelector(".lgt-select-dropdown-list-holder-inner>div[title]>div");
@@ -102,6 +102,7 @@ public class AiSerpPage extends BasePage{
     }
 
     public boolean areaModalVisible() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(areaModal));
         return driver.findElement(areaModal).isDisplayed();
     }
 
@@ -250,11 +251,9 @@ public class AiSerpPage extends BasePage{
         return driver.findElement(dropDownListLanguage).isDisplayed();
     }
 
-    public boolean ListLanguages() {
-        List<WebElement> regions = driver.findElements(languageName);
-
-        List<String> regionsNames = regions.stream()
-                .map(el->el.getText().trim())
+    public boolean listLanguages() {
+        List<String> regionsNames = driver.findElements(languageName).stream()
+                .map(el -> el.getText().trim())
                 .filter(text -> !text.isEmpty())
                 .toList();
 

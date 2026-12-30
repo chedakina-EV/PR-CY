@@ -1,8 +1,10 @@
 package enums;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 @Getter
+@AllArgsConstructor
 public enum PageUrl {
     TELEGRAM_URL("https://t.me/prcynews"),
     SUPPORT_URL("https://pr-cy.ru/support/new/"),
@@ -10,8 +12,4 @@ public enum PageUrl {
     INVALID_DOMAIN("ббскул.ru");
 
     private final String pageUrl;
-
-    PageUrl(String pageUrl){
-        this.pageUrl = pageUrl;
-    }
 }

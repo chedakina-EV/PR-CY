@@ -140,7 +140,7 @@ public class AiSerpTest extends BaseTest {
         aiSerpPage.inputDropDownListSelectLanguage();
 
         assertTrue(aiSerpPage.dropDownListLanguagesVisible());
-        assertTrue(aiSerpPage.ListLanguages());
+        assertTrue(aiSerpPage.listLanguages());
     }
 
     @Test
